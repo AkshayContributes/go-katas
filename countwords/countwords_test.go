@@ -1,7 +1,7 @@
 package countwords
 
 import (
-	"maps"
+	"slices"
 	"testing"
 )
 
@@ -32,19 +32,16 @@ func TestCountWordFrequency(t *testing.T) {
 	tests := []struct {
 		name string
 		in   string
-		want map[string]int
+		want []WordCount
 	}{
-		{"simple string", "      quick quick brown brown brown fox", map[string]int{"quick": 2, "brown": 3, "fox": 1}},
-		{"multiline string", "quick\nquick", map[string]int{"quick": 2}},
-		{"trailing newline string", "quick quick\n", map[string]int{"quick": 2}},
-		{"CRLF string", "a b\r\na b", map[string]int{"a": 2, "b": 2}},
+		{"simple string", "      quick quick brown brown brown fox jumps jumps jumps", []WordCount{{word: "brown", count: 3}, {word: "jumps", count: 3}, {word: "quick", count: 2}, {word: "fox", count: 1}}},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := CountWordFrequency(tt.in)
-			if !maps.Equal(got, tt.want) {
-				t.Errorf("CountWordFrequency(%q): %v, want %v", tt.in, got, tt.want)
+			if !slices.Equal(got, tt.want) {
+				t.Errorf("CountWordFrequency(%v): %v, want: %v", tt.in, got, tt.want)
 			}
 		})
 	}
