@@ -23,3 +23,10 @@ func ReverseUsingSlice[T any](s []T) []T {
 	slices.Reverse(reversed)
 	return reversed
 }
+
+func ReverseTwoIndex[T any](s []T) {
+	n := len(s)
+	for i, j := 0, n-1; i < j; i, j = i+1, j-1 {
+		s[i], s[j] = s[j], s[i]
+	}
+}
