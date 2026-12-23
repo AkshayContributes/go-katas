@@ -7,6 +7,7 @@ import (
 
 func TestValidationError(t *testing.T) {
 	store := NewStore(map[int]User{1: {ID: 1, Name: "John"}, 2: {ID: 2, Name: "Doe"}, 3: {ID: 3, Name: "Didly"}, 4: {ID: 4, Name: "Didler"}})
+	svc := &Service{store: store}
 	tests := []struct {
 		name string
 		id   int
@@ -18,7 +19,7 @@ func TestValidationError(t *testing.T) {
 	for _, tt := range tests {
 		var ve *ValidationError
 		t.Run(tt.name, func(t *testing.T) {
-			_, err := store.Get(tt.id)
+			_, err := svc.Lookup(tt.id)
 			if !errors.As(err, &ve) {
 				t.Fatalf("expected error *ValidationError, got: %v", err)
 			}
